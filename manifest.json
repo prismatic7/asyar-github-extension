@@ -1,0 +1,95 @@
+{
+  "id": "com.prismatic7.github",
+  "name": "GitHub",
+  "version": "0.1.0",
+  "description": "Your open pull requests, review queue, CI state and repo summary from the search bar.",
+  "author": "Chris Wenn",
+  "icon": "🐙",
+  "type": "extension",
+  "asyarSdk": "^4.20.0",
+  "category": "developer-tools",
+  "background": {
+    "main": "dist/worker.js"
+  },
+  "permissions": ["shell:spawn"],
+  "permissionArgs": {
+    "shell:spawn": ["sh"]
+  },
+  "preferences": [
+    {
+      "name": "repo",
+      "type": "textfield",
+      "title": "Repository",
+      "description": "Default owner/name for commands that need one. Empty skips commands that require a repo.",
+      "default": "",
+      "placeholder": "owner/name"
+    }
+  ],
+  "commands": [
+    {
+      "id": "prs",
+      "name": "GitHub · My PRs",
+      "description": "Open pull requests you authored",
+      "icon": "🔀",
+      "mode": "background"
+    },
+    {
+      "id": "pr",
+      "name": "GitHub · Open PR",
+      "description": "Open a pull request in the browser",
+      "icon": "🌐",
+      "mode": "background",
+      "arguments": [
+        {
+          "name": "number",
+          "type": "text",
+          "placeholder": "pull request number",
+          "required": true
+        },
+        {
+          "name": "repo",
+          "type": "text",
+          "placeholder": "owner/name (optional — uses the preference)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "issues",
+      "name": "GitHub · My Issues",
+      "description": "Open issues assigned to you",
+      "icon": "📋",
+      "mode": "background"
+    },
+    {
+      "id": "ci",
+      "name": "GitHub · CI Status",
+      "description": "Recent workflow runs and how many are failing",
+      "icon": "⚙️",
+      "mode": "background",
+      "arguments": [
+        {
+          "name": "repo",
+          "type": "text",
+          "placeholder": "owner/name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "repo",
+      "name": "GitHub · Repo",
+      "description": "Description, last push and star count",
+      "icon": "📦",
+      "mode": "background",
+      "arguments": [
+        {
+          "name": "repo",
+          "type": "text",
+          "placeholder": "owner/name",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
